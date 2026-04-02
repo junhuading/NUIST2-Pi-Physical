@@ -1,0 +1,49 @@
+import RPi.GPIO as GPIO
+import time
+
+GREEN_LED = 17
+RED_LED = 18
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(GREEN_LED,GPIO.OUT,initial=GPIO.LOW)
+GPIO.setup(RED_LED,GPIO.OUT,initial=GPIO.LOW)
+
+def led_correct():
+   GPIO.output(GREEN_LED,GPIO.HIGH)
+   time.sleep(0.5)
+   GPIO.output(GREEN_LED,GPIO.LOW)
+
+def led_incorrect():
+   GPIO.output(RED_LED,GPIO.HIGH)
+   time.sleep(0.5)
+   GPIO.output(RED_LED,GPIO.LOW)
+
+def quiz_led():
+  print("Welcome to the Python Syntax Quiz!")
+  print("Answer the following questions")
+
+questions = [
+   "1.Which of the following is NOT a python data?\a) int)\nb) float\nc) rational\nd) string\ne bool",
+   "2.Which of the following is NOT a bulit-in operation in Python\a) +\nb) %nc) abs()\nd) sqrt()",
+   "3.In a mixed-type expression invoving ints and floats,Python will convert:\na) float to ints\nb) ints to string\nc) floats and ints to string\nd ints to float",
+   "4.The best structure for implementing a ,multi-way decision in Python is:\na if\nb) if-else\nc) if-elif-else\nd) try",
+   "5.What statement can be executed in teh body of a loop to cause it to terminate?\na) if\nb) exit\nc) continue\nd) break"
+    ]
+
+answers = ["c","d","d","c","d"]
+score = 0
+for i in range(len(questions)):
+   user_ans = input(questions[i]+ "\nYour answer: ").strip().lower()
+   if user_ans == answers[i]:
+     print("Correct!\n") 
+     led_correct()
+     score +=1
+   else:
+     print(f"Incorrect!The correct answer is {answers[i]}\n") 
+     led_incorrect()
+   time.sleep(0.3)
+print("="*30)
+print(f"Quiz completed!You got {score}/{len(questions)}question correct.")  
+print("="*30)
+
+ 
